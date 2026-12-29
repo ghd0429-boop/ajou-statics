@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>응용역학 · 정역학 통합 강의자료 접속 안내 (QR)</title>
+<style>
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+body {
+  font-family: "Pretendard", "맑은 고딕", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #e2e8f0;
+  color: #0f172a;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 18px 12px;
+}
+.sheet {
+  width: 210mm;
+  height: 297mm;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.22);
+}
+.hero {
+  background: linear-gradient(135deg, #0b1e33 0%, #0f2942 62%, #134e5e 100%);
+  color: #ffffff;
+  padding: 13mm 15mm 10mm 15mm;
+  border-bottom: 5px solid #f97316;
+}
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 7px;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(249, 115, 22, 0.22);
+  border: 1px solid #fb923c;
+  color: #ffedd5;
+  font-size: 9pt;
+  font-weight: 800;
+  padding: 3px 11px;
+  border-radius: 999px;
+}
+.hero-sub-badge {
+  font-size: 8.8pt;
+  font-weight: 700;
+  color: #99f6e4;
+}
+.hero h1 {
+  font-size: 25pt;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  margin-bottom: 6px;
+  word-break: keep-all;
+}
+.hero p {
+  font-size: 10.6pt;
+  color: #cbd5e1;
+  font-weight: 600;
+  word-break: keep-all;
+}
+.hero-stats {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  flex-wrap: nowrap;
+}
+.h-stat {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #f8fafc;
+  font-size: 8.1pt;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.content {
+  padding: 7.5mm 14mm 6mm 14mm;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5.5mm;
+}
+
+/* Single Unified Giant QR Card */
+.qr-hero-card {
+  background: linear-gradient(180deg, #fffaf5 0%, #ffffff 36%);
+  border: 2.2px solid #93c5fd;
+  border-top: 6px solid #f97316;
+  border-radius: 16px;
+  padding: 15px 18px 14px 18px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px;
+  align-items: center;
+}
+.qr-left {
+  text-align: center;
+}
+.qr-frame {
+  background: #ffffff;
+  border: 2.5px solid #0f2942;
+  border-radius: 14px;
+  padding: 9px;
+  display: inline-flex;
+}
+.qr-frame img {
+  width: 60mm;
+  height: 60mm;
+  display: block;
+}
+.scan-hint {
+  font-size: 8.6pt;
+  font-weight: 900;
+  color: #0d9488;
+  margin-top: 6px;
+}
+.qr-right {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card-tag {
+  display: inline-block;
+  align-self: flex-start;
+  background: #f97316;
+  color: #ffffff;
+  font-size: 8.5pt;
+  font-weight: 900;
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+.qr-right h2 {
+  font-size: 16pt;
+  font-weight: 900;
+  color: #0f2942;
+  line-height: 1.25;
+  word-break: keep-all;
+}
+.feat-list {
+  padding-left: 16px;
+  font-size: 9.1pt;
+  line-height: 1.56;
+  color: #334155;
+  word-break: keep-all;
+}
+.feat-list li {
+  margin-bottom: 2px;
+}
+.url-box {
+  background: #eef2ff;
+  border: 1.5px solid #93c5fd;
+  border-radius: 9px;
+  padding: 8px 11px;
+}
+.url-label {
+  font-size: 7.8pt;
+  font-weight: 800;
+  color: #475569;
+  margin-bottom: 2px;
+}
+.url-box a {
+  color: #1d4ed8;
+  font-size: 10.6pt;
+  font-weight: 900;
+  text-decoration: none;
+  word-break: break-all;
+  display: block;
+}
+.card-actions {
+  display: flex;
+  gap: 8px;
+}
+.act-btn {
+  flex: 1;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 9pt;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  text-decoration: none;
+  text-align: center;
+}
+.act-btn.copy {
+  background: #0f2942;
+  color: #ffffff;
+}
+.act-btn.open {
+  background: #f97316;
+  color: #ffffff;
+}
+
+/* Chapter Grid */
+.ch-box {
+  background: #eef6f5;
+  border: 1.5px solid #99d5cc;
+  border-radius: 13px;
+  padding: 11px 14px;
+}
+.ch-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.ch-head h3 {
+  font-size: 10.8pt;
+  font-weight: 900;
+  color: #0f2942;
+}
+.ch-head span {
+  font-size: 8.1pt;
+  font-weight: 800;
+  color: #0f766e;
+  background: #ccfbf1;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.ch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.ch-pill {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 5px 7px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 7.9pt;
+}
+.ch-c {
+  background: #0f2942;
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 7.2pt;
+  padding: 1.5px 5px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.ch-t {
+  font-weight: 800;
+  color: #1e293b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+.ch-m {
+  font-size: 6.7pt;
+  font-weight: 800;
+  color: #0d9488;
+  flex-shrink: 0;
+}
+
+/* Usage Guide 2-col */
+.guide-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5.5mm;
+}
+.guide-card {
+  background: #ffffff;
+  border: 1.4px solid #cbd5e1;
+  border-left: 4.5px solid #2563eb;
+  border-radius: 10px;
+  padding: 11px 14px;
+}
+.guide-card.mobile {
+  border-left-color: #f97316;
+}
+.guide-card h3 {
+  font-size: 10.4pt;
+  font-weight: 900;
+  color: #0f2942;
+  margin-bottom: 5px;
+}
+.guide-card ul {
+  padding-left: 15px;
+  font-size: 8.7pt;
+  line-height: 1.56;
+  color: #334155;
+  word-break: keep-all;
+}
+.guide-card li {
+  margin-bottom: 2px;
+}
+
+.bonus-bar {
+  background: #fff7ed;
+  border: 1.4px solid #fdba74;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 8.9pt;
+  color: #7c2d12;
+  font-weight: 700;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.foot {
+  background: #0f2942;
+  color: #cbd5e1;
+  padding: 4.5mm 14mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 8.6pt;
+  font-weight: 700;
+}
+.foot strong {
+  color: #ffffff;
+}
+.print-pdf-link {
+  color: #fde68a;
+  font-size: 8.2pt;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+@media print {
+  body { background: #ffffff; padding: 0; }
+  .sheet { width: 210mm; height: 297mm; box-shadow: none; }
+  .card-actions, .print-pdf-link { display: none !important; }
+}
+@media screen and (max-width: 820px) {
+  body { padding: 0; background: #f8fafc; }
+  .sheet { width: 100%; height: auto; min-height: 100vh; box-shadow: none; }
+  .qr-hero-card, .guide-grid { grid-template-columns: 1fr; }
+  .ch-grid { grid-template-columns: 1fr; }
+  .qr-frame img { width: 195px; height: 195px; }
+  .foot { flex-direction: column; gap: 4px; text-align: center; }
+}
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="hero-badge">정역학 · 응용역학 전용 통합 포털</span>
+        <span class="hero-sub-badge">앱 설치 · 로그인 불필요 · 무료 즉시 접속</span>
+      </div>
+      <h1>응용역학 · 정역학 강의자료 접속 안내</h1>
+      <p>QR 코드 하나만 스캔하거나 아래 주소를 클릭하면 9개 챕터의 강의 PPT·상세 PDF·실험실이 모두 열립니다.</p>
+      <div class="hero-stats">
+        <span class="h-stat">📚 9개 챕터 (Ch.01~07 · App.A~B)</span>
+        <span class="h-stat">🎬 106슬라이드 · 79삽도</span>
+        <span class="h-stat">📝 예제 43선 · CBT 54문항</span>
+        <span class="h-stat">📄 상세 교재 PDF 8권 (79쪽)</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="qr-hero-card">
+        <div class="qr-left">
+          <div class="qr-frame">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAewAAAHsCAIAAACfSAk3AAAKtklEQVR4nO3c0a3ryBVFwSvjBqA4nIbjnjQchzKgMzCImcZ5Z1FVAYgURS30135d1/UDQNO//vQNAPD3iThAmIgDhIk4QJiIA4SJOECYiAOEiThAmIgDhIk4QJiIA4SJOECYiAOEiThAmIgDhIk4QJiIA4SJOECYiAOEiThAmIgDhIk4QJiIA4T9nvqg97//8/OtPv/9a+xa257zne++7Z6f+nxOXeub3+dJp56zkzhAmIgDhIk4QJiIA4SJOECYiAOEiThAmIgDhIk4QJiIA4SJOEDYse2UOyY3GZ667TC5j3HncyafT3GH5JRt9zO5waIb/5+TOECYiAOEiThAmIgDhIk4QJiIA4SJOECYiAOEiThAmIgDhIk4QNjodsod2/YoilsTxZ2WOyY3YbbZds/b3tX3Q7txh5M4QJiIA4SJOECYiAOEiThAmIgDhIk4QJiIA4SJOECYiAOEiThA2LrtlG92av9hcqtkm8l9lVPPeXLvZdu1+OecxAHCRBwgTMQBwkQcIEzEAcJEHCBMxAHCRBwgTMQBwkQcIEzEAcJspwyxI/G8bZDi3svkJgwznMQBwkQcIEzEAcJEHCBMxAHCRBwgTMQBwkQcIEzEAcJEHCBMxAHC1m2nfPNuw+SGRlHxu0/ezzf/dz5f/N2dxAHCRBwgTMQBwkQcIEzEAcJEHCBMxAHCRBwgTMQBwkQcIEzEAcJGt1O27Vo8dRdl2+dss+17bfu9Jj/njuI7NslJHCBMxAHCRBwgTMQBwkQcIEzEAcJEHCBMxAHCRBwgTMQBwkQcIOx1XdefvgcOb0Sc2qw4Zdtex7bn7PnwTziJA4SJOECYiAOEiThAmIgDhIk4QJiIA4SJOECYiAOEiThAmIgDhP3+BE1uX2zb2Zi856fuh5xy6p5PKe7PTHov+y+f4iQOECbiAGEiDhAm4gBhIg4QJuIAYSIOECbiAGEiDhAm4gBhIg4Q9rqu65F7Jtv2DYpbE0/dn/nm/ZBTnrrT8lnWjTucxAHCRBwgTMQBwkQcIEzEAcJEHCBMxAHCRBwgTMQBwkQcIEzEAcKObac8dV+luNvw1O8+uZlTvFbxc075PPS3uMNJHCBMxAHCRBwgTMQBwkQcIEzEAcJEHCBMxAHCRBwgTMQBwkQcIOz31Adt25o4ZdtGxLbvvs22fZ7Ja23b9Djlqd04xUkcIEzEAcJEHCBMxAHCRBwgTMQBwkQcIEzEAcJEHCBMxAHCRBwg7Nh2yratiaduwkw+521bE9t2bCadese2/U+3vWPFbjiJA4SJOECYiAOEiThAmIgDhIk4QJiIA4SJOECYiAOEiThAmIgDhL2u63rknsCkbZsnT32Gp2zb9Lhjcp9n0lN3hz6D/0EncYAwEQcIE3GAMBEHCBNxgDARBwgTcYAwEQcIE3GAMBEHCBNxgLDR7ZTiBstTtyaKz9nmSev5PPXd+By61qnn4yQOECbiAGEiDhAm4gBhIg4QJuIAYSIOECbiAGEiDhAm4gBhIg4Q9vsTtG2TYdK2HYnJPYpTn7Ptniffw8ndj23P+amcxAHCRBwgTMQBwkQcIEzEAcJEHCBMxAHCRBwgTMQBwkQcIEzEAcJe13Xl9h+K2w7ffK1t93zHtmd4yuQOSfF7vQff51P37CQOECbiAGEiDhAm4gBhIg4QJuIAYSIOECbiAGEiDhAm4gBhIg4Q9nvqg4r7GJM7EsXnM7n/UNwhmXTqu297xybfn1O2/S+cxAHCRBwgTMQBwkQcIEzEAcJEHCBMxAHCRBwgTMQBwkQcIEzEAcJ+n7onMLmhMbnpceo5P3VjZNu2zB2nfq/J77XtPfwEr3Xq93ISBwgTcYAwEQcIE3GAMBEHCBNxgDARBwgTcYAwEQcIE3GAMBEHCDu2nXLKU/cNtu2ZbLufUyb3Q7Y9w29+n9/LtpsmOYkDhIk4QJiIA4SJOECYiAOEiThAmIgDhIk4QJiIA4SJOECYiAOEHdtOKe4STO4/TG5WTLJ1s8fku/HNOz/vZTstTuIAYSIOECbiAGEiDhAm4gBhIg4QJuIAYSIOECbiAGEiDhAm4gBhr+u6vnZL4dS+wVP3Q7b97tts27Ep/k/v2LZftI2TOECYiAOEiThAmIgDhIk4QJiIA4SJOECYiAOEiThAmIgDhIk4QNjv5MVObYOcutZTt0G2PcNtmxXF3/Sbd1Emu3HK5MaRkzhAmIgDhIk4QJiIA4SJOECYiAOEiThAmIgDhIk4QJiIA4SJOEDY67qunyea3C5g5rfY9ptu2/0oboyc8ln23SffQydxgDARBwgTcYAwEQcIE3GAMBEHCBNxgDARBwgTcYAwEQcIE3GAsGPbKdt2JCZN7n4U9x+2/abb9kzu2LYbc0rxe72X3bOTOECYiAOEiThAmIgDhIk4QJiIA4SJOECYiAOEiThAmIgDhIk4QNi67ZRt1yratq9SvJ9t7+rklsu23Zg73sF7PsVJHCBMxAHCRBwgTMQBwkQcIEzEAcJEHCBMxAHCRBwgTMQBwkQcIGx0O+WOyc2KSds2K7bthzz1OW+z7btv20F6L3tX73ASBwgTcYAwEQcIE3GAMBEHCBNxgDARBwgTcYAwEQcIE3GAMBEHCPudvNjkBsK2/ZBTtt3PKdt2Wibfn8n38Juf81P/g07iAGEiDhAm4gBhIg4QJuIAYSIOECbiAGEiDhAm4gBhIg4QJuIAYaPbKXds26OY3IjYZnKzYtsWx6lrnfqc4vO549S13oP3vI2TOECYiAOEiThAmIgDhIk4QJiIA4SJOECYiAOEiThAmIgDhIk4QNjruq4/fQ9fobgJU9z0mNxy2XbPk7Z9r/ey7ZTJ7+4kDhAm4gBhIg4QJuIAYSIOECbiAGEiDhAm4gBhIg4QJuIAYSIOEPb71O2CScW9jsn72XatO05d66k7Nqds+93v2LaZ4yQOECbiAGEiDhAm4gBhIg4QJuIAYSIOECbiAGEiDhAm4gBhIg4Qdmw75Y5tGwh3TO5RTO7PFPcxtm2DPPXd+OYmfJbdzx1O4gBhIg4QJuIAYSIOECbiAGEiDhAm4gBhIg4QJuIAYSIOECbiAGGj2yl3fPN+yKnPKe4/PHUbZNK2TZhtv+ln8H8xeS0ncYAwEQcIE3GAMBEHCBNxgDARBwgTcYAwEQcIE3GAMBEHCBNxgLB12ym0nNpy2bazMblRs22rZNum0Lbn/Fm2TeQkDhAm4gBhIg4QJuIAYSIOECbiAGEiDhAm4gBhIg4QJuIAYSIOEGY7Zci2/YfJa03e8+ROy+Tux6nvNfk5d2zb1fkM3s+pZ+gkDhAm4gBhIg4QJuIAYSIOECbiAGEiDhAm4gBhIg4QJuIAYSIOELZuO+XUnsA327btcEdxz+SObXsm257PHdt+r22cxAHCRBwgTMQBwkQcIEzEAcJEHCBMxAHCRBwgTMQBwkQcIEzEAcJGt1OKuwSTJvcxivdT3Nl46vPZtuXyPvQ5k8/nFCdxgDARBwgTcYAwEQcIE3GAMBEHCBNxgDARBwgTcYAwEQcIE3GAsNd1XX/6HgD4m5zEAcJEHCBMxAHCRBwgTMQBwkQcIEzEAcJEHCBMxAHCRBwgTMQBwkQcIEzEAcJEHCBMxAHCRBwgTMQBwkQcIEzEAcJEHCBMxAHCRBwgTMQBfrr+B1YB0hiS7s+SAAAAAElFTkSuQmCC" alt="정역학 통합 포털 QR코드">
+          </div>
+          <div class="scan-hint">📷 스마트폰 카메라로 스캔하세요</div>
+        </div>
+        <div class="qr-right">
+          <span class="card-tag">★ 통합 단일 접속 주소 (PC · 태블릿 · 폰 공용)</span>
+          <h2>정역학 통합 강의 포털</h2>
+          <ul class="feat-list">
+            <li><strong>인터랙티브 강의 PPT (9장):</strong> Meriam 5·9판 + Beer 12판 + 워크북 통합, 단계별 풀이 공개 &amp; 실시간 실험실 9종</li>
+            <li><strong>상세 교재 PDF (8권 · 79쪽):</strong> 각 챕터 카드에서 인쇄·아이패드 필기용 PDF 바로 열기/다운로드</li>
+            <li><strong>입문 특강 (16도판) + 부록 C·D 공식표 + 3초 SI 단위 환산기</strong> 한 화면 통합</li>
+          </ul>
+          <div class="url-box">
+            <div class="url-label">클릭 또는 주소창에 입력</div>
+            <a href="https://ghd0429-boop.github.io/ajou-statics/" target="_blank">https://ghd0429-boop.github.io/ajou-statics/</a>
+          </div>
+          <div class="card-actions">
+            <button class="act-btn copy" onclick="copyUrl('https://ghd0429-boop.github.io/ajou-statics/', this)">📋 주소 복사</button>
+            <a class="act-btn open" href="https://ghd0429-boop.github.io/ajou-statics/" target="_blank">통합 포털 열기 →</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="ch-box">
+        <div class="ch-head">
+          <h3>📑 수록 단원 한눈에 보기 (각 단원 카드에서 PPT · PDF 동시 제공)</h3>
+          <span>전 단원 라이트 / 다크 전환</span>
+        </div>
+        <div class="ch-grid">
+          <div class="ch-pill"><span class="ch-c">Ch.01</span><span class="ch-t">정역학의 개요</span><span class="ch-m">PPT + PDF</span></div><div class="ch-pill"><span class="ch-c">Ch.02</span><span class="ch-t">힘계 (Force Systems)</span><span class="ch-m">PPT + PDF</span></div><div class="ch-pill"><span class="ch-c">Ch.03</span><span class="ch-t">평형 (Equilibrium)</span><span class="ch-m">PPT + PDF</span></div><div class="ch-pill"><span class="ch-c">Ch.04</span><span class="ch-t">구조물 (트러스·라멘·기계)</span><span class="ch-m">PPT + PDF</span></div><div class="ch-pill"><span class="ch-c">Ch.05</span><span class="ch-t">분포력 (도심·보·수압)</span><span class="ch-m">PPT + PDF</span></div><div class="ch-pill"><span class="ch-c">Ch.06</span><span class="ch-t">마찰 (Friction)</span><span class="ch-m">PPT + PDF</span></div><div class="ch-pill"><span class="ch-c">Ch.07</span><span class="ch-t">가상일의 원리</span><span class="ch-m">PPT + PDF</span></div><div class="ch-pill"><span class="ch-c">App.A</span><span class="ch-t">면적 관성모멘트 (모어원)</span><span class="ch-m">PPT + PDF</span></div><div class="ch-pill"><span class="ch-c">App.B</span><span class="ch-t">질량 관성모멘트</span><span class="ch-m">PPT + 실험실</span></div>
+        </div>
+      </section>
+
+      <section class="guide-grid">
+        <div class="guide-card">
+          <h3>💻 PC / 노트북 사용법</h3>
+          <ul>
+            <li>위 <strong>파란색 링크 클릭</strong> 또는 주소창에 직접 입력해 접속하세요.</li>
+            <li><strong>← / → / Space</strong> 키로 슬라이드 이동, <strong>Home / End</strong> 처음·끝 이동.</li>
+            <li>상단 <strong>📐 공식·단위표(C·D)</strong> 버튼으로 언제든 공식 팝업 열람 (ESC 닫기).</li>
+            <li>상단 <strong>⛶ 전체화면</strong> · <strong>☀️ 라이트 / 🌙 다크</strong> · <strong>🔊 효과음</strong> 지원.</li>
+          </ul>
+        </div>
+        <div class="guide-card mobile">
+          <h3>📱 스마트폰 / 아이패드 사용법</h3>
+          <ul>
+            <li>기본 카메라 앱으로 <strong>QR 코드</strong>를 비추고 뜨는 링크를 터치하세요.</li>
+            <li>화면 좌우 <strong>손가락 스와이프</strong>로 슬라이드가 부드럽게 넘어갑니다.</li>
+            <li>예제의 <strong>[▶ 다음 풀이 단계 보기]</strong> 버튼으로 스스로 풀며 복습하세요.</li>
+            <li>브라우저 메뉴의 <strong>「홈 화면에 추가」</strong>를 해두면 앱처럼 바로 열립니다.</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="bonus-bar">
+        💡 부록 포함: <strong>그림으로 배우는 정역학과 재료역학 기초 (16도판)</strong> · <strong>부록 C·D 공식과 SI 단위표</strong> · <strong>3초 단위 환산기</strong> (정역학 학습에 집중할 수 있도록 타 과목과 완전 분리 구성)
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span><strong>아주대학교 건설시스템공학과</strong> · 홍순호 특임교수</span>
+      <span>정역학(응용역학) 통합 학습 배포용 안내지</span>
+      <a class="print-pdf-link" href="./정역학_강의자료_접속안내_QR.pdf" target="_blank">🖨️ A4 인쇄용 PDF 열기</a>
+    </footer>
+  </div>
+
+<script>
+function copyUrl(url, btn) {
+  const orig = btn.textContent;
+  const done = () => {
+    btn.textContent = "✅ 복사 완료!";
+    setTimeout(() => btn.textContent = orig, 1600);
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(url).then(done).catch(() => fallbackCopy(url, done));
+  } else {
+    fallbackCopy(url, done);
+  }
+}
+function fallbackCopy(url, cb) {
+  const ta = document.createElement("textarea");
+  ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); } catch(e) {}
+  document.body.removeChild(ta); cb();
+}
+</script>
+</body>
+</html>
