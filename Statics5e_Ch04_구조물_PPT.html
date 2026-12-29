@@ -661,8 +661,8 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.94); }
         
         <div class="q-card">
           <div class="q-title"><span class="q-badge">4-2</span>Q2. 6 m 단순보(x=2m에 18 kN↓)의 x=4m 절단면 내력 N, V, M은? (좌측 V↓+, M↺+)</div>
-          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">N=0, V=+6, M=+24</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_2')">N=0, V=−6, M=+24</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">N=0, V=−6, M=+12</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">N=6, V=0, M=−24</button></div>
-          <div id="qexp_2" class="q-exp">💡 해설: 반력 A_y=12 kN, B_y=6 kN. 좌측(0~4m): 12−18−V=0 → V=−6 kN. M = 12(4)−18(2) = +24 kN·m!</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">N=0, V=+6, M=+24</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">N=0, V=−6, M=+24</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_2')">N=0, V=−6, M=+12</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">N=6, V=0, M=−24</button></div>
+          <div id="qexp_2" class="q-exp">💡 해설: 반력 A_y=12 kN, B_y=6 kN. 좌측(0~4m): 12−18−V=0 → V=−6 kN. M = 12(4)−18(2) = +12 kN·m. 우측으로 검산하면 6(2) = 12 kN·m이다.</div>
         </div>
         
         <div class="q-card">
